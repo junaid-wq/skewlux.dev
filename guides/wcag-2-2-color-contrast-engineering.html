@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-adsense-account" content="ca-pub-4317028384309274" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4317028384309274" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://skewlux.dev/#org","name":"SkewLux","url":"https://skewlux.dev/","sameAs":["https://github.com/junaid-wq","https://hashvex.tech/","https://syntraforge.me/"]},{"@type":"TechArticle","@id":"https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering#page","headline":"WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls","name":"WCAG 2.2 Color Contrast Engineering: Luminance Math & Dark Mode UI | SkewLux","url":"https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering","description":"Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design.","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","name":"Mohammad Junaid","url":"https://github.com/junaid-wq"},"publisher":{"@id":"https://skewlux.dev/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkewLux","item":"https://skewlux.dev/"},{"@type":"ListItem","position":2,"name":"WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls","item":"https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering"}]}]}</script>
+<!-- SEO-GEO-START -->
+  <title>WCAG 2.2 Color Contrast Engineering: Luminance Math &amp; Dark Mode UI | SkewLux</title>
+  <meta name="description" content="Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Mohammad Junaid" />
+  <meta name="application-name" content="SkewLux" />
+  <link rel="canonical" href="https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SkewLux" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="WCAG 2.2 Color Contrast Engineering: Luminance Math &amp; Dark Mode UI | SkewLux" />
+  <meta property="og:description" content="Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design." />
+  <meta property="og:url" content="https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WCAG 2.2 Color Contrast Engineering: Luminance Math &amp; Dark Mode UI | SkewLux" />
+  <meta name="twitter:description" content="Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design." />
+  <script type="application/ld+json" data-skewlux-geo="1">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://skewlux.dev/#org","name":"SkewLux","url":"https://skewlux.dev/","sameAs":["https://github.com/junaid-wq","https://hashvex.tech/","https://syntraforge.me/"]},{"@type":"TechArticle","@id":"https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering#page","headline":"WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls","name":"WCAG 2.2 Color Contrast Engineering: Luminance Math & Dark Mode UI | SkewLux","url":"https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering","description":"Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design.","dateModified":"2026-11-29","author":{"@type":"Person","name":"Mohammad Junaid","url":"https://github.com/junaid-wq"},"publisher":{"@id":"https://skewlux.dev/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkewLux","item":"https://skewlux.dev/"},{"@type":"ListItem","position":2,"name":"WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls","item":"https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering"}]}]}</script>
+<!-- SEO-GEO-END -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="/">SKEW<span>LUX</span>.DEV</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/typing-test">Typing</a>
+        <a href="/cps-polling-test">CPS</a>
+        <a href="/sensitivity-converter">eDPI</a>
+        <a href="/css-clip-path-generator">Clip-Path</a>
+        <a href="/css-grid-generator">CSS Grid</a>
+        <a href="/fluid-clamp-calculator">Clamp()</a>
+        <a href="/wcag-contrast-checker">Contrast</a>
+        <a href="/svg-optimizer">SVG</a>
+        <a href="/json-jwt-inspector">JSON / JWT</a>
+        <a href="/guides/fluid-typography-css-clamp-guide">Guides</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">ENGINEERING GUIDE // ACCESSIBILITY</div>
+      <h1>WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls</h1>
+      <p class="lead">Guessing text legibility by eye fails across calibrated monitors, outdoor mobile screens, and users with low vision. Here is the exact mathematical model behind WCAG 2.2 contrast ratios and how to engineer dark-mode color tokens that pass every audit.</p>
+    </section>
+    <article class="prose">
+    <h2>How W3C Computes Relative Luminance</h2>
+    <p>Human eyes do not perceive red, green, and blue channels equally: green contributes roughly 71.5% of perceived brightness, red contributes 21.3%, and blue contributes only 7.2%. Furthermore, standard sRGB hex colors are gamma-encoded rather than linear. Before computing contrast, every 8-bit channel (0&ndash;255) must be normalized to <code>[0, 1]</code> and linearized:</p>
+    <pre>if (c &lt;= 0.04045) linear = c / 12.92
+else linear = ((c + 0.055) / 1.055) ^ 2.4
+
+L = 0.2126 * R_lin + 0.7152 * G_lin + 0.0722 * B_lin
+ContrastRatio = (L_lighter + 0.05) / (L_darker + 0.05)</pre>
+    <p>That small <code>0.05</code> offset models ambient screen flare so true black (<code>L = 0</code>) never triggers a division-by-zero error, capping maximum possible contrast at <code>(1 + 0.05) / 0.05 = 21:1</code>.</p>
+
+    <h2>WCAG 2.2 Compliance Tiers Every Frontend Team Needs</h2>
+    <ul>
+      <li><strong>AA Normal Text (4.5:1 minimum):</strong> Applies to standard body copy, form labels, navigation links, and helper captions below 18pt (24px) regular or 14pt (18.67px) bold.</li>
+      <li><strong>AA Large Text &amp; UI Components (3.0:1 minimum):</strong> Applies to large headings, focus rings, input borders, toggle switches, and meaningful icons (Success Criterion 1.4.11).</li>
+      <li><strong>AAA Enhanced Contrast (7.0:1 normal / 4.5:1 large):</strong> Recommended for long-form documentation, technical guides, and dark-mode developer dashboards read for hours at a time.</li>
+    </ul>
+
+    <h2>Three Dark-Mode Contrast Mistakes to Avoid</h2>
+    <p>First, avoid muted grey captions like <code>#666666</code> on <code>#121212</code> cards&mdash;they look subtle on an OLED laptop in a dark room but score around <code>3.2:1</code>, failing WCAG AA normal text. Raising secondary text to at least <code>#9CA3AF</code> pushes contrast above <code>7.2:1</code>.</p>
+    <p>Second, saturated blue links (<code>#2563EB</code>) on matte black backgrounds fail normal-text contrast because of blue's low 0.0722 luminance weight. Shift dark-mode accent links toward emerald (<code>#10B981</code>), cyan (<code>#38BDF8</code>), or lightened indigo (<code>#818CF8</code>) and verify every state in the <a href="/wcag-contrast-checker">SkewLux WCAG 2.2 Contrast Checker</a>.</p>
+    <p>Third, never use pure white (<code>#FFFFFF</code>) text on pure black (<code>#000000</code>) for long technical reading. Stepping surfaces to <code>#070709</code>&ndash;<code>#111217</code> and primary ink to <code>#F4F4F6</code> eliminates harsh optical halation while still delivering 17:1+ AAA legibility.</p>
+  </article>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>SkewLux Dev Lab</h4>
+          <p style="margin:0;">Zero-upload frontend geometry, accessibility, SVG, and developer inspection tools executed 100% inside local browser memory.</p>
+        </div>
+        <div>
+          <h4>Interactive Tools</h4>
+          <ul>
+            <li><a href="/css-clip-path-generator">CSS Clip-Path Generator</a></li>
+            <li><a href="/css-grid-generator">CSS Grid Layout Builder</a></li>
+            <li><a href="/fluid-clamp-calculator">Fluid CSS Clamp Calculator</a></li>
+            <li><a href="/wcag-contrast-checker">WCAG 2.2 Contrast Checker</a></li>
+            <li><a href="/svg-optimizer">SVG Optimizer &amp; Data-URI</a></li>
+            <li><a href="/json-jwt-inspector">JSON &amp; JWT Inspector</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Engineering Guides</h4>
+          <ul>
+            <li><a href="/guides/fluid-typography-css-clamp-guide">Fluid CSS clamp() Guide</a></li>
+            <li><a href="/guides/wcag-2-2-color-contrast-engineering">WCAG 2.2 Contrast Math</a></li>
+            <li><a href="/guides/client-side-svg-and-jwt-security">Client-Side SVG &amp; JWT Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust &amp; Policies</h4>
+          <ul>
+            <li><a href="/about">About SkewLux</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/llms.txt">llms.txt Directory</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>&copy; 2026 SkewLux (skewlux.dev). Built by Mohammad Junaid.</span>
+        <span>All utilities process data locally &mdash; zero server uploads.</span>
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>

@@ -1,12 +1,50 @@
-# Skewlux — Complete Browser Latency, Typing & Gaming Tool Reference (skewlux.dev)
-> Zero-backend reaction time, CPS polling, typing WPM, and FPS sensitivity converter engineered by Mohammad Junaid.
+# SkewLux (https://skewlux.dev/)
 
-## Technical Architecture
-Skewlux executes every diagnostic test locally inside the browser using performance.now() high-resolution timers, equestAnimationFrame frame-pacing loops, and client-side math—ensuring zero server latency interference.
+> SkewLux is a free, 100% client-side performance benchmark and frontend developer utility lab. Every tool executes locally inside the user's browser with zero server uploads, zero signups, and instant output.
 
-## Complete Tool Directory
-1. **Reaction & Display Telemetry (/)**: Sub-millisecond visual and auditory reflex testing plus display refresh rate diagnostics.
-2. **CPS & Mouse Polling Rate Test (/cps-polling-test)**: Measures click burst frequency and mouse hardware polling stability (125Hz to 8000Hz).
-3. **Typing Speed Suite (/typing-test, /100-words-typing-test, /viral-typing-challenge)**: Measures WPM, accuracy, and typing rhythm without login.
-4. **FPS Sensitivity Converter (/sensitivity-converter)**: Converts mouse sensitivity, DPI, eDPI, and cm/360 across competitive shooters.
-5. **Engineering & Performance Guides (/guides/)**: Technical breakdowns on human reaction time, mouse polling rates, typing mechanics, and aim sensitivity.
+## Interactive Tools (11 Live Utilities)
+- [100 Words Typing Test (Top 100 English Words)](https://skewlux.dev/100-words-typing-test): Race through the 100 most common English words in our 100 Words Typing Test and measure your exact completion time and Net WPM.
+- [CPS Click Speed & Mouse Polling Rate (Hz) Test](https://skewlux.dev/cps-polling-test): Test your mouse Clicks Per Second (1s, 5s, 10s CPS) and measure real-time USB mouse polling rate in Hz.
+- [CSS Clip-Path Polygon Generator](https://skewlux.dev/css-clip-path-generator): Generate clean CSS clip-path polygon() shapes interactively. Choose presets like hexagon, bevel, chevron, arrow, or slanted card, tune geometry live, and copy production CSS.
+- [CSS Grid Layout Builder](https://skewlux.dev/css-grid-generator): Build responsive CSS Grid layouts visually. Set column counts, row tracks, px gaps, or auto-fit minmax() rules and copy clean production CSS and HTML.
+- [Fluid CSS clamp() Calculator](https://skewlux.dev/fluid-clamp-calculator): Calculate exact CSS clamp(min, preferred, max) formulas for fluid typography and spacing. Includes WCAG zoom-safe rem+vw output and an interactive viewport simulator.
+- [Zero-Upload JSON & JWT Inspector](https://skewlux.dev/json-jwt-inspector): Format, validate, sort, and minify JSON or decode JWT headers, payload claims, and expiration timestamps 100% locally in your browser without leaking tokens to external servers.
+- [Cross-Game Mouse Sensitivity & eDPI Converter](https://skewlux.dev/sensitivity-converter): Convert mouse sensitivity, effective DPI (eDPI), and physical cm/360° turn distance across Valorant, CS2, Apex Legends, Fortnite, Overwatch 2, and Warzone.
+- [Local SVG Optimizer & Data-URI Encoder](https://skewlux.dev/svg-optimizer): Minify SVG files, strip Figma/Illustrator/Inkscape metadata, round path decimals, and convert SVG icons into compact CSS background Data-URIs 100% locally in your browser.
+- [Typing Speed & Code WPM Test](https://skewlux.dev/typing-test): Measure your typing speed in WPM and keystroke accuracy across 15s, 30s, and 60s tests or JavaScript and Python code syntax.
+- [Viral 100-Word Paragraph Typing Challenge](https://skewlux.dev/viral-typing-challenge): Take the viral 100-word paragraph typing challenge with real punctuation, capitalization, and instant WPM score sharing.
+- [WCAG 2.2 Color Contrast Checker](https://skewlux.dev/wcag-contrast-checker): Verify exact W3C WCAG 2.2 color contrast ratios for normal text, large text, and UI components. Test dark mode and light mode hex pairs with real-time luminance math.
+
+## Technical & Engineering Guides (7 Guides)
+- [Zero-Upload Developer Tooling: Why SVG Optimization and JWT Inspection Belong in Browser Memory](https://skewlux.dev/guides/client-side-svg-and-jwt-security): Why pasting production JWTs and proprietary SVGs into cloud web tools creates security risks, and how 100% browser-side execution protects engineering workflows.
+- [Mastering Fluid Typography with CSS clamp(): Math, Accessibility, and Viewport Scaling](https://skewlux.dev/guides/fluid-typography-css-clamp-guide): Learn the exact linear interpolation math behind CSS clamp(), why combining rem and vw protects WCAG 1.4.4 zoom accessibility, and how to replace media query bloat.
+- [Human Visual Reaction Time: Monitor Refresh Rate, USB Polling & Input Lag Guide](https://skewlux.dev/guides/human-reaction-time-science): Complete technical breakdown of biological visual reaction time vs. hardware display latency across 60Hz, 144Hz, and 240Hz monitors.
+- [Mouse Polling Rate (125Hz vs. 1000Hz vs. 4000Hz) & USB Frame Pacing Guide](https://skewlux.dev/guides/mouse-polling-rate-input-lag): How USB HID polling intervals affect cursor smoothness, micro-adjustments, and CPU overhead on modern gaming PCs.
+- [eDPI vs. cm/360° Explained: How to Match Mouse Sensitivity Across Any Shooter](https://skewlux.dev/guides/mouse-sensitivity-edpi-cm360): Learn why eDPI only works inside a single game and how cm/360° physical distance keeps your aim consistent across Valorant, CS2, and Apex.
+- [How to Increase Typing Speed Past 100 WPM Without Sacrificing Accuracy](https://skewlux.dev/guides/typing-speed-wpm-accuracy): Practical touch-typing mechanics, error-recovery drills, and keyboard actuation tips to push your WPM past 100.
+- [WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls](https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering): Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design.
+
+## Full Canonical Directory
+- [Visual Reaction Time Test (ms)](https://skewlux.dev/): Zero-backend browser hardware and reflex lab: test visual & auditory reaction time, CPS & mouse polling rate, typing WPM speed, and FPS mouse sensitivity.
+- [100 Words Typing Test (Top 100 English Words)](https://skewlux.dev/100-words-typing-test): Race through the 100 most common English words in our 100 Words Typing Test and measure your exact completion time and Net WPM.
+- [About SkewLux.dev](https://skewlux.dev/about): Learn about SkewLux.dev, our high-precision browser reaction tests, 100-word WPM typing benchmarks, and cross-game sensitivity tools.
+- [Contact SkewLux.dev](https://skewlux.dev/contact): Contact the SkewLux.dev team for game converter requests, bug reports, or feedback.
+- [CPS Click Speed & Mouse Polling Rate (Hz) Test](https://skewlux.dev/cps-polling-test): Test your mouse Clicks Per Second (1s, 5s, 10s CPS) and measure real-time USB mouse polling rate in Hz.
+- [CSS Clip-Path Polygon Generator](https://skewlux.dev/css-clip-path-generator): Generate clean CSS clip-path polygon() shapes interactively. Choose presets like hexagon, bevel, chevron, arrow, or slanted card, tune geometry live, and copy production CSS.
+- [CSS Grid Layout Builder](https://skewlux.dev/css-grid-generator): Build responsive CSS Grid layouts visually. Set column counts, row tracks, px gaps, or auto-fit minmax() rules and copy clean production CSS and HTML.
+- [Fluid CSS clamp() Calculator](https://skewlux.dev/fluid-clamp-calculator): Calculate exact CSS clamp(min, preferred, max) formulas for fluid typography and spacing. Includes WCAG zoom-safe rem+vw output and an interactive viewport simulator.
+- [Zero-Upload Developer Tooling: Why SVG Optimization and JWT Inspection Belong in Browser Memory](https://skewlux.dev/guides/client-side-svg-and-jwt-security): Why pasting production JWTs and proprietary SVGs into cloud web tools creates security risks, and how 100% browser-side execution protects engineering workflows.
+- [Mastering Fluid Typography with CSS clamp(): Math, Accessibility, and Viewport Scaling](https://skewlux.dev/guides/fluid-typography-css-clamp-guide): Learn the exact linear interpolation math behind CSS clamp(), why combining rem and vw protects WCAG 1.4.4 zoom accessibility, and how to replace media query bloat.
+- [Human Visual Reaction Time: Monitor Refresh Rate, USB Polling & Input Lag Guide](https://skewlux.dev/guides/human-reaction-time-science): Complete technical breakdown of biological visual reaction time vs. hardware display latency across 60Hz, 144Hz, and 240Hz monitors.
+- [Mouse Polling Rate (125Hz vs. 1000Hz vs. 4000Hz) & USB Frame Pacing Guide](https://skewlux.dev/guides/mouse-polling-rate-input-lag): How USB HID polling intervals affect cursor smoothness, micro-adjustments, and CPU overhead on modern gaming PCs.
+- [eDPI vs. cm/360° Explained: How to Match Mouse Sensitivity Across Any Shooter](https://skewlux.dev/guides/mouse-sensitivity-edpi-cm360): Learn why eDPI only works inside a single game and how cm/360° physical distance keeps your aim consistent across Valorant, CS2, and Apex.
+- [How to Increase Typing Speed Past 100 WPM Without Sacrificing Accuracy](https://skewlux.dev/guides/typing-speed-wpm-accuracy): Practical touch-typing mechanics, error-recovery drills, and keyboard actuation tips to push your WPM past 100.
+- [WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls](https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering): Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design.
+- [Zero-Upload JSON & JWT Inspector](https://skewlux.dev/json-jwt-inspector): Format, validate, sort, and minify JSON or decode JWT headers, payload claims, and expiration timestamps 100% locally in your browser without leaking tokens to external servers.
+- [Privacy Policy](https://skewlux.dev/privacy): Privacy Policy and Google AdSense cookie disclosures for SkewLux.dev.
+- [Cross-Game Mouse Sensitivity & eDPI Converter](https://skewlux.dev/sensitivity-converter): Convert mouse sensitivity, effective DPI (eDPI), and physical cm/360° turn distance across Valorant, CS2, Apex Legends, Fortnite, Overwatch 2, and Warzone.
+- [Local SVG Optimizer & Data-URI Encoder](https://skewlux.dev/svg-optimizer): Minify SVG files, strip Figma/Illustrator/Inkscape metadata, round path decimals, and convert SVG icons into compact CSS background Data-URIs 100% locally in your browser.
+- [Terms of Use](https://skewlux.dev/terms): Terms of Use for SkewLux.dev browser benchmarks and gaming calculators.
+- [Typing Speed & Code WPM Test](https://skewlux.dev/typing-test): Measure your typing speed in WPM and keystroke accuracy across 15s, 30s, and 60s tests or JavaScript and Python code syntax.
+- [Viral 100-Word Paragraph Typing Challenge](https://skewlux.dev/viral-typing-challenge): Take the viral 100-word paragraph typing challenge with real punctuation, capitalization, and instant WPM score sharing.
+- [WCAG 2.2 Color Contrast Checker](https://skewlux.dev/wcag-contrast-checker): Verify exact W3C WCAG 2.2 color contrast ratios for normal text, large text, and UI components. Test dark mode and light mode hex pairs with real-time luminance math.
