@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Refresh Rate Test (Hz), Ghosting &amp; Dead Pixel Lab | SkewLux.dev</title>
+  <meta name="description" content="Measure your exact monitor refresh rate (60Hz, 120Hz, 144Hz, 240Hz, 360Hz), inspect motion blur ghosting, and check for dead pixels 100% offline in your browser." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://skewlux.dev/monitor-refresh-rate-test" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Monitor Refresh Rate Test (Hz), Ghosting &amp; Dead Pixel Lab | SkewLux.dev" />
+  <meta property="og:description" content="Real-time browser Hz counter, frame-time jitter detector, motion ghosting comparison track, and fullscreen dead pixel test." />
+  <meta property="og:url" content="https://skewlux.dev/monitor-refresh-rate-test" />
+  <meta name="google-adsense-account" content="ca-pub-4317028384309274" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4317028384309274" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Monitor Refresh Rate, Ghosting & Dead Pixel Tester","url":"https://skewlux.dev/monitor-refresh-rate-test","applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does my 144Hz or 240Hz monitor show 60Hz in the browser?","acceptedAnswer":{"@type":"Answer","text":"Windows and macOS often default external displays to 60Hz until you raise the refresh rate in Display Settings. Browser power-saving modes, laptop battery saver, or older HDMI 1.4 cables can also cap Chromium and Safari at 60 frames per second."}},{"@type":"Question","name":"How accurate is a browser refresh rate test?","acceptedAnswer":{"@type":"Answer","text":"Modern browsers synchronize requestAnimationFrame directly to your display compositor VSync pulse, allowing exact measurement of 60Hz, 75Hz, 120Hz, 144Hz, 165Hz, 240Hz, and 360Hz panels as long as hardware acceleration is enabled."}},{"@type":"Question","name":"What causes dark smearing or bright halos in the ghosting track?","acceptedAnswer":{"@type":"Answer","text":"Dark trailing behind moving objects indicates slow pixel transitions (common on VA panels), while bright inverse halos mean your monitor's Overdrive or Response Time setting is pushed too high."}},{"@type":"Question","name":"Can a dead pixel test fix stuck pixels?","acceptedAnswer":{"@type":"Answer","text":"Full-screen solid color slides (Red, Green, Blue, White, Black) make dead sub-pixels immediately visible so you can inspect new monitors within the return window."}}]}</script>
+</head>
+<body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500/30">
+  <header class="border-b border-slate-800/80 bg-[#090d16]/95 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-lg text-white tracking-tight shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white font-black shadow-lg shadow-emerald-500/20">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>SkewLux<span class="text-emerald-400">.dev</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-4 text-xs lg:text-sm font-medium text-slate-300 whitespace-nowrap">
+        <a href="/" class="hover:text-white transition">Reaction Test</a>
+        <a href="/typing-test" class="hover:text-white transition">Typing Speed</a>
+        <a href="/100-words-typing-test" class="hover:text-white transition">100 Words</a>
+        <a href="/sensitivity-converter" class="hover:text-white transition">Sens Converter</a>
+        <a href="/cps-polling-test" class="hover:text-white transition">CPS &amp; Hz</a>
+        <a href="/keyboard-polling-rate-test" class="hover:text-white transition">Key Hz</a>
+        <a href="/monitor-refresh-rate-test" class="text-white font-semibold transition">Monitor Hz</a>
+        <a href="/controller-drift-test" class="hover:text-white transition">Stick Drift</a>
+        <a href="/guides/human-reaction-time-science" class="text-emerald-400 hover:text-emerald-300 transition">Guides</a>
+      </nav>
+    </div>
+    <nav class="md:hidden flex items-center gap-4 overflow-x-auto px-4 py-2.5 border-t border-slate-800/70 text-xs font-medium text-slate-300 whitespace-nowrap bg-[#070a12]">
+      <a href="/" class="hover:text-white">Reaction Test</a>
+      <a href="/typing-test" class="hover:text-white">Typing Speed</a>
+      <a href="/100-words-typing-test" class="hover:text-white">100 Words</a>
+      <a href="/sensitivity-converter" class="hover:text-white">Sens Converter</a>
+      <a href="/cps-polling-test" class="hover:text-white">CPS &amp; Hz</a>
+      <a href="/keyboard-polling-rate-test" class="hover:text-white">Key Hz</a>
+      <a href="/monitor-refresh-rate-test" class="text-white font-semibold">Monitor Hz</a>
+      <a href="/controller-drift-test" class="hover:text-white">Stick Drift</a>
+      <a href="/guides/human-reaction-time-science" class="text-emerald-400">Guides</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <section class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-2">Display Motion &amp; Panel Lab</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Monitor Refresh Rate, Ghosting &amp; Dead Pixel Tester</h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">Verify true display Hz via browser VSync timing, compare full vs. half refresh motion clarity side-by-side, and launch a fullscreen dead-pixel check?100% offline.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="monPixelBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition">Fullscreen Dead Pixel Test</button>
+        <button id="monResetBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition">Recalibrate Hz</button>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Detected Tier</span>
+        <strong id="monTier" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono mt-1 block">Measuring...</strong>
+        <span id="monExact" class="text-xs text-slate-400">Exact: -- Hz</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Frame Time</span>
+        <strong id="monFrameMs" class="text-2xl sm:text-3xl font-extrabold text-sky-400 font-mono mt-1 block">-- ms</strong>
+        <span class="text-xs text-slate-400">1000 / Hz</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Frame Jitter</span>
+        <strong id="monJitter" class="text-2xl sm:text-3xl font-extrabold text-indigo-400 font-mono mt-1 block">-- ms</strong>
+        <span class="text-xs text-slate-400">Lower = smoother VSync</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Frame Drops</span>
+        <strong id="monDrops" class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono mt-1 block">0</strong>
+        <span id="monStatus" class="text-xs text-emerald-400">Stable cadence</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 col-span-2 lg:col-span-1">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Screen Resolution</span>
+        <strong id="monRes" class="text-xl sm:text-2xl font-extrabold text-white font-mono mt-1 block">--</strong>
+        <span id="monDpr" class="text-xs text-slate-400">DPR: --</span>
+      </div>
+    </section>
+
+    <section class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">Motion Clarity &amp; Overdrive Ghosting Track</h2>
+          <p class="text-xs text-slate-400">Follow the top gliding block with your eyes to inspect pixel response trailing versus half-rate and quarter-rate motion.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <label class="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+            <span class="text-slate-400">Speed:</span>
+            <select id="monSpeed" class="bg-transparent text-emerald-400 font-mono font-bold outline-none">
+              <option value="480" class="bg-slate-900">480 px/s</option>
+              <option value="960" selected class="bg-slate-900">960 px/s</option>
+              <option value="1440" class="bg-slate-900">1440 px/s</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+            <span class="text-slate-400">Background:</span>
+            <select id="monBg" class="bg-transparent text-sky-400 font-semibold outline-none">
+              <option value="cyan" selected class="bg-slate-900">Cyan / Dark (Overdrive)</option>
+              <option value="dark" class="bg-slate-900">Deep Charcoal (VA Smear)</option>
+              <option value="gray" class="bg-slate-900">Mid Gray (GTG Blur)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <canvas id="monCanvas" class="w-full h-64 rounded-xl border border-slate-800 block"></canvas>
+    </section>
+
+    <article class="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-6 sm:p-8 space-y-6 text-slate-300 leading-relaxed">
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-2">Refresh Rate (Hz) vs. Frame Time (ms) Explained</h2>
+        <p class="text-sm sm:text-base">A display's <strong>refresh rate</strong> measures how many complete frames your monitor draws every second. Upgrading from 60Hz to 144Hz cuts the static wait between screen updates from <strong>16.67ms down to 6.94ms</strong>?reducing both visual motion blur and total click-to-photon latency in competitive shooters. Because browsers lock <code class="text-sky-300">window.requestAnimationFrame()</code> to your operating system's desktop compositor VSync clock, measuring rolling timestamp intervals across 60+ frames exposes your live hardware refresh rate immediately with zero installs.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-200 bg-slate-950/60">
+              <th class="py-3 px-4 font-semibold">Refresh Rate</th>
+              <th class="py-3 px-4 font-semibold">Frame Interval</th>
+              <th class="py-3 px-4 font-semibold">Cable Requirement (1440p)</th>
+              <th class="py-3 px-4 font-semibold">Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80">
+            <tr><td class="py-2.5 px-4 font-mono text-slate-200">60 Hz</td><td class="py-2.5 px-4 font-mono">16.67 ms</td><td class="py-2.5 px-4">HDMI 1.4 / DP 1.2</td><td class="py-2.5 px-4">Office productivity &amp; video playback</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-slate-200">120 Hz</td><td class="py-2.5 px-4 font-mono">8.33 ms</td><td class="py-2.5 px-4">HDMI 2.0 / DP 1.2</td><td class="py-2.5 px-4">Console gaming (PS5/Xbox) &amp; ProMotion laptops</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-sky-300">144?165 Hz</td><td class="py-2.5 px-4 font-mono">6.94?6.06 ms</td><td class="py-2.5 px-4">HDMI 2.0 / DP 1.4</td><td class="py-2.5 px-4">PC gaming sweet spot for clarity &amp; GPU efficiency</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-emerald-400 font-bold">240 Hz</td><td class="py-2.5 px-4 font-mono">4.17 ms</td><td class="py-2.5 px-4">HDMI 2.1 / DP 1.4 DSC</td><td class="py-2.5 px-4">Competitive FPS (Valorant, CS2, Apex)</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-indigo-300">360?540 Hz</td><td class="py-2.5 px-4 font-mono">2.78?1.85 ms</td><td class="py-2.5 px-4">DP 1.4 DSC / DP 2.1</td><td class="py-2.5 px-4">OLED &amp; esports-grade low-persistence panels</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div>
+          <h3 class="text-lg font-bold text-white mb-2">Fixing a High-Hz Monitor Stuck at 60Hz</h3>
+          <p class="text-sm">If your 144Hz or 120Hz laptop/monitor reads <strong>60 Hz</strong> above, check three common bottlenecks: (1) Open <strong>Windows Settings ? System ? Display ? Advanced display</strong> and raise the refresh rate manually; (2) Plug your laptop into AC power, since Windows battery saver and macOS Low Power Mode throttle browsers to 60Hz; (3) Enable <strong>Use graphics acceleration</strong> inside Chrome or Edge settings so frames are not software-composited.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white mb-2">How to Read the Motion Ghosting &amp; Pixel Tests</h3>
+          <p class="text-sm">Track the top row block at <strong>960 px/s</strong> with your eyes rather than staring at one fixed spot. Soft dark trails behind the edges indicate slow gray-to-gray pixel transitions, while glowing white or cyan outlines mean monitor Overdrive is too aggressive?drop Overdrive one notch in your monitor's OSD menu. Then click <strong>Fullscreen Dead Pixel Test</strong> and tap the screen or press Space to cycle solid Red, Green, Blue, White, and Black slides.</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800 text-sm text-slate-400">
+        Complete your full hardware benchmark by testing <a href="/" class="text-emerald-400 underline">Visual Reaction Time</a>, <a href="/cps-polling-test" class="text-emerald-400 underline">Mouse Polling Rate</a>, <a href="/keyboard-polling-rate-test" class="text-emerald-400 underline">Keyboard Hz &amp; Chatter</a>, and <a href="/controller-drift-test" class="text-emerald-400 underline">Controller Stick Drift</a>.
+      </div>
+    </article>
+  </main>
+
+  <div id="monPixelOverlay" class="fixed inset-0 z-50 hidden cursor-pointer select-none">
+    <div id="monPixelHint" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-black/75 text-white text-xs font-mono border border-white/20">
+      Click or press Space to cycle colors ? Press ESC to exit
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800/80 py-10 text-xs text-slate-400 mt-16 bg-[#070a12]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid sm:grid-cols-4 gap-8">
+      <div>
+        <div class="font-bold text-white text-sm mb-2">SkewLux.dev</div>
+        <p class="leading-relaxed text-slate-400">Zero-latency browser benchmarks for visual reaction time, 100-word WPM typing speed, cross-game sensitivity, and USB mouse polling rates.</p>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-200 mb-2">Interactive Benchmarks</div>
+        <ul class="space-y-1.5">
+          <li><a href="/" class="hover:text-white">Visual Reaction Time Test</a></li>
+          <li><a href="/typing-test" class="hover:text-white">Typing Speed &amp; Code WPM</a></li>
+          <li><a href="/100-words-typing-test" class="hover:text-white">100 Words Typing Test</a></li>
+          <li><a href="/viral-typing-challenge" class="hover:text-white">Viral 100-Word Challenge</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-200 mb-2">Hardware &amp; Aim Tools</div>
+        <ul class="space-y-1.5">
+          <li><a href="/sensitivity-converter" class="hover:text-white">Game Sensitivity &amp; eDPI Converter</a></li>
+          <li><a href="/cps-polling-test" class="hover:text-white">CPS &amp; Mouse Polling Rate (Hz)</a></li>
+          <li><a href="/guides/mouse-sensitivity-edpi-cm360" class="hover:text-white">eDPI &amp; cm/360° Engineering</a></li>
+          <li><a href="/guides/mouse-polling-rate-input-lag" class="hover:text-white">125Hz vs. 1000Hz Polling Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-200 mb-2">Editorial &amp; Policies</div>
+        <ul class="space-y-1.5">
+          <li><a href="/guides/human-reaction-time-science" class="hover:text-white">Reaction Time &amp; Hz Science</a></li>
+          <li><a href="/guides/typing-speed-wpm-accuracy" class="hover:text-white">100+ WPM Accuracy Guide</a></li>
+          <li><a href="/about" class="hover:text-white">About</a> &middot; <a href="/contact" class="hover:text-white">Contact</a></li>
+          <li><a href="/privacy" class="hover:text-white">Privacy Policy</a> &middot; <a href="/terms" class="hover:text-white">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  
+<div style="border-top:1px solid rgba(148,163,184,0.2);margin-top:16px;padding-top:12px;font-size:12px;text-align:center;opacity:0.85;">More Free Browser Tools: <a href="https://syntraforge.me/" style="text-decoration:underline;">SyntraForge (Image, QR, Frame &amp; Audio)</a> ? <a href="https://hashvex.tech/" style="text-decoration:underline;">HashVex (Video &amp; Metadata Lab)</a> ? <a href="https://pdf.hashvex.tech/" style="text-decoration:underline;">HashVex PDF (Target-KB Compressor)</a></div>
+</footer>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById("monCanvas");
+      var ctx = canvas.getContext("2d");
+      var elTier = document.getElementById("monTier");
+      var elExact = document.getElementById("monExact");
+      var elFrameMs = document.getElementById("monFrameMs");
+      var elJitter = document.getElementById("monJitter");
+      var elDrops = document.getElementById("monDrops");
+      var elStatus = document.getElementById("monStatus");
+      var elRes = document.getElementById("monRes");
+      var elDpr = document.getElementById("monDpr");
+      var elSpeed = document.getElementById("monSpeed");
+      var elBg = document.getElementById("monBg");
+
+      function updateScreenInfo() {
+        var dpr = window.devicePixelRatio || 1;
+        elRes.textContent = Math.round(screen.width * dpr) + "?" + Math.round(screen.height * dpr);
+        elDpr.textContent = "CSS: " + screen.width + "?" + screen.height + " (" + dpr.toFixed(2) + "x)";
+      }
+      updateScreenInfo();
+
+      var deltas = [];
+      var lastTs = null;
+      var drops = 0;
+      var frameIdx = 0;
+      var pos1 = 0, pos2 = 0, pos3 = 0;
+      var standardRates = [30, 50, 60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 280, 300, 360, 480, 540];
+
+      function snapHz(hz) {
+        var best = standardRates[0];
+        var bestDiff = Math.abs(hz - best);
+        for (var i = 1; i < standardRates.length; i++) {
+          var d = Math.abs(hz - standardRates[i]);
+          if (d < bestDiff) { bestDiff = d; best = standardRates[i]; }
+        }
+        return bestDiff <= best * 0.06 ? best + " Hz" : Math.round(hz) + " Hz";
+      }
+
+      function resizeCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function drawTrack(now) {
+        if (lastTs !== null) {
+          var dt = now - lastTs;
+          if (dt > 1 && dt < 200) {
+            if (deltas.length >= 40) {
+              var sorted = deltas.slice().sort(function (a, b) { return a - b; });
+              var med = sorted[Math.floor(sorted.length / 2)];
+              if (dt > med * 1.65) {
+                drops++;
+                elDrops.textContent = String(drops);
+                elStatus.textContent = "Occasional frame drop";
+                elStatus.className = "text-xs text-amber-400";
+              }
+            }
+            deltas.push(dt);
+            if (deltas.length > 120) deltas.shift();
+
+            if (frameIdx % 10 === 0 && deltas.length >= 20) {
+              var s = deltas.slice().sort(function (a, b) { return a - b; });
+              var medDt = s[Math.floor(s.length / 2)];
+              var exactHz = 1000 / medDt;
+              var p90 = s[Math.floor(s.length * 0.9)];
+              var p10 = s[Math.floor(s.length * 0.1)];
+              elTier.textContent = snapHz(exactHz);
+              elExact.textContent = "Exact: " + exactHz.toFixed(1) + " Hz";
+              elFrameMs.textContent = medDt.toFixed(2) + " ms";
+              elJitter.textContent = (p90 - p10).toFixed(2) + " ms";
+            }
+          }
+          var speed = Number(elSpeed.value) || 960;
+          var w = canvas.getBoundingClientRect().width;
+          var step = (speed * Math.min(dt, 50)) / 1000;
+          pos1 = (pos1 + step) % (w + 90);
+          if (frameIdx % 2 === 0) pos2 = (pos2 + step * 2) % (w + 90);
+          if (frameIdx % 4 === 0) pos3 = (pos3 + step * 4) % (w + 90);
+        }
+        lastTs = now;
+        frameIdx++;
+
+        var w = canvas.getBoundingClientRect().width;
+        var h = canvas.getBoundingClientRect().height;
+        var theme = elBg.value;
+        ctx.fillStyle = theme === "cyan" ? "#0e4f5c" : (theme === "gray" ? "#475569" : "#111827");
+        ctx.fillRect(0, 0, w, h);
+
+        var rowH = h / 3;
+        var labels = ["Full Rate (1x Hz)", "Half Rate (1/2 Hz)", "Quarter Rate (1/4 Hz)"];
+        var positions = [pos1, pos2, pos3];
+        var colors = ["#10b981", "#38bdf8", "#f59e0b"];
+
+        for (var r = 0; r < 3; r++) {
+          var y = r * rowH;
+          if (r > 0) {
+            ctx.strokeStyle = "rgba(255,255,255,0.12)";
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+          ctx.fillStyle = "rgba(255,255,255,0.75)";
+          ctx.font = "600 11px ui-monospace, monospace";
+          ctx.fillText(labels[r], 12, y + 18);
+
+          var bx = positions[r] - 70;
+          var by = y + rowH * 0.34;
+          var bh = rowH * 0.44;
+          ctx.fillStyle = colors[r];
+          ctx.fillRect(bx, by, 68, bh);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(bx + 26, by, 16, bh);
+          ctx.fillStyle = "#090d16";
+          ctx.fillRect(bx + 32, by + bh * 0.25, 4, bh * 0.5);
+        }
+        requestAnimationFrame(drawTrack);
+      }
+      requestAnimationFrame(drawTrack);
+
+      document.getElementById("monResetBtn").addEventListener("click", function () {
+        deltas = []; drops = 0; lastTs = null;
+        elDrops.textContent = "0";
+        elStatus.textContent = "Stable cadence";
+        elStatus.className = "text-xs text-emerald-400";
+        elTier.textContent = "Measuring...";
+      });
+
+      var overlay = document.getElementById("monPixelOverlay");
+      var hint = document.getElementById("monPixelHint");
+      var slides = ["#ff0000", "#00ff00", "#0000ff", "#ffffff", "#000000", "#808080"];
+      var slideIdx = 0;
+
+      function applySlide() {
+        overlay.style.backgroundColor = slides[slideIdx];
+        hint.style.display = slideIdx === 0 ? "block" : "none";
+      }
+
+      document.getElementById("monPixelBtn").addEventListener("click", function () {
+        slideIdx = 0;
+        overlay.classList.remove("hidden");
+        applySlide();
+        if (overlay.requestFullscreen) overlay.requestFullscreen().catch(function () {});
+      });
+
+      function nextSlide() {
+        slideIdx = (slideIdx + 1) % slides.length;
+        applySlide();
+      }
+      function closeOverlay() {
+        overlay.classList.add("hidden");
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+      }
+      overlay.addEventListener("click", nextSlide);
+      window.addEventListener("keydown", function (e) {
+        if (overlay.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeOverlay();
+        else if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
+      });
+      document.addEventListener("fullscreenchange", function () {
+        if (!document.fullscreenElement) overlay.classList.add("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>

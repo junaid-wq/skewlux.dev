@@ -25,3 +25,6 @@
 - [WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls](https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering): Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design.
 
 - [Keyboard Polling Rate, NKRO & Switch Chatter Tester](https://skewlux.dev/keyboard-polling-rate-test): Client-side keyboard Hz report-interval test, N-Key Rollover detector, and mechanical switch double-click chatter log.
+
+- [Monitor Refresh Rate, Ghosting & Dead Pixel Tester](https://skewlux.dev/monitor-refresh-rate-test): Client-side VSync Hz detector, multi-rate motion ghosting track, and fullscreen dead-pixel check.
+- [Controller Stick Drift, Circularity & Polling Tester](https://skewlux.dev/controller-drift-test): Browser Gamepad API analog stick drift, outer-ring circularity error, and trigger diagnostics.
