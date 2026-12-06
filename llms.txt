@@ -23,3 +23,5 @@
 - [eDPI vs. cm/360° Explained: How to Match Mouse Sensitivity Across Any Shooter](https://skewlux.dev/guides/mouse-sensitivity-edpi-cm360): Learn why eDPI only works inside a single game and how cm/360° physical distance keeps your aim consistent across Valorant, CS2, and Apex.
 - [How to Increase Typing Speed Past 100 WPM Without Sacrificing Accuracy](https://skewlux.dev/guides/typing-speed-wpm-accuracy): Practical touch-typing mechanics, error-recovery drills, and keyboard actuation tips to push your WPM past 100.
 - [WCAG 2.2 Color Contrast Engineering: Relative Luminance Math and Dark Mode Pitfalls](https://skewlux.dev/guides/wcag-2-2-color-contrast-engineering): Understand W3C sRGB relative luminance formulas, AA vs AAA compliance thresholds, dark-mode OLED halation pitfalls, and reliable accessible palette design.
+
+- [Keyboard Polling Rate, NKRO & Switch Chatter Tester](https://skewlux.dev/keyboard-polling-rate-test): Client-side keyboard Hz report-interval test, N-Key Rollover detector, and mechanical switch double-click chatter log.

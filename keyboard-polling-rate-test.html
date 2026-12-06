@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester (Hz &amp; ms) | SkewLux.dev</title>
+  <meta name="description" content="Test your keyboard polling rate (125Hz?1000Hz+), N-Key Rollover (NKRO), and mechanical switch double-click chatter live in your browser. 100% offline with zero downloads." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://skewlux.dev/keyboard-polling-rate-test" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester | SkewLux.dev" />
+  <meta property="og:description" content="Measure keyboard Hz report intervals, simultaneous N-Key Rollover, and faulty switch double-clicking locally in your browser." />
+  <meta property="og:url" content="https://skewlux.dev/keyboard-polling-rate-test" />
+  <meta name="google-adsense-account" content="ca-pub-4317028384309274" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4317028384309274" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Keyboard Polling Rate, NKRO & Switch Chatter Tester","url":"https://skewlux.dev/keyboard-polling-rate-test","applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I accurately test my keyboard polling rate in a browser?","acceptedAnswer":{"@type":"Answer","text":"Place four fingers on adjacent keys such as A, S, D, and F and rapidly drum or press and release them together for 5 to 10 seconds. Because USB keyboards only transmit HID reports when a key state changes, multi-finger presses reveal the true minimum millisecond gap between consecutive hardware reports."}},{"@type":"Question","name":"Why does my 4000Hz or 8000Hz keyboard show around 1000Hz online?","acceptedAnswer":{"@type":"Answer","text":"Modern web browsers cap high-resolution keyboard event timestamps between 0.1ms and 1ms for security and scheduling stability. A consistent 500Hz to 1000Hz reading confirms your keyboard is operating at gaming-grade speed, while 2K, 4K, or 8K tiers should be cross-checked in your vendor driver software."}},{"@type":"Question","name":"What is mechanical keyboard switch chatter?","acceptedAnswer":{"@type":"Answer","text":"Switch chatter happens when worn metal leaf contacts inside a mechanical switch bounce and register two or more keystrokes from a single physical press, typically within 5ms to 35ms of each other."}},{"@type":"Question","name":"Does this keyboard tester send my keystrokes to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Every keydown and keyup event is timed locally in browser memory via the Web DOM High-Resolution Time API with zero network transmission or logging."}}]}</script>
+</head>
+<body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500/30">
+  <header class="border-b border-slate-800/80 bg-[#090d16]/95 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-lg text-white tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white font-black shadow-lg shadow-emerald-500/20">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>SkewLux<span class="text-emerald-400">.dev</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+        <a href="/" class="hover:text-white transition">Reaction Test</a>
+        <a href="/typing-test" class="hover:text-white transition">Typing Speed</a>
+        <a href="/100-words-typing-test" class="hover:text-white transition">100 Words</a>
+        <a href="/sensitivity-converter" class="hover:text-white transition">Sens Converter</a>
+        <a href="/cps-polling-test" class="hover:text-white transition">CPS &amp; Hz Test</a>
+        <a href="/keyboard-polling-rate-test" class="text-white font-semibold transition">Key Hz &amp; Chatter</a>
+        <a href="/guides/human-reaction-time-science" class="text-emerald-400 hover:text-emerald-300 transition">Guides</a>
+      </nav>
+    </div>
+    <nav class="md:hidden flex items-center gap-4 overflow-x-auto px-4 py-2.5 border-t border-slate-800/70 text-xs font-medium text-slate-300 whitespace-nowrap bg-[#070a12]">
+      <a href="/" class="hover:text-white">Reaction</a>
+      <a href="/typing-test" class="hover:text-white">Typing WPM</a>
+      <a href="/100-words-typing-test" class="hover:text-white">100 Words</a>
+      <a href="/sensitivity-converter" class="hover:text-white">Sens Converter</a>
+      <a href="/cps-polling-test" class="hover:text-white">CPS &amp; Hz</a>
+      <a href="/keyboard-polling-rate-test" class="text-white font-semibold">Key Hz</a>
+      <a href="/guides/human-reaction-time-science" class="text-emerald-400">Guides</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <section class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">Keyboard Latency &amp; Hardware Lab</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester</h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">Drum multiple keys (like <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-emerald-300 font-mono text-xs">A</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-emerald-300 font-mono text-xs">S</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-emerald-300 font-mono text-xs">D</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-emerald-300 font-mono text-xs">F</kbd>) to detect USB report Hz, verify N-Key Rollover, and catch double-clicking mechanical switches?100% offline.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="kbCopyBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition">Copy Result</button>
+        <button id="kbResetBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Reset Lab</button>
+      </div>
+    </section>
+
+    <!-- Primary Metrics Grid -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Estimated Tier</span>
+        <strong id="kbTier" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono mt-1 block">-- Hz</strong>
+        <span id="kbInterval" class="text-xs text-slate-400">Min gap: -- ms</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Peak Detected</span>
+        <strong id="kbPeak" class="text-2xl sm:text-3xl font-extrabold text-sky-400 font-mono mt-1 block">0 Hz</strong>
+        <span id="kbAvgGap" class="text-xs text-slate-400">Median delta: -- ms</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Max Rollover (NKRO)</span>
+        <strong id="kbMaxNkro" class="text-2xl sm:text-3xl font-extrabold text-indigo-400 font-mono mt-1 block">0 Keys</strong>
+        <span id="kbLiveNkro" class="text-xs text-slate-400">Held now: 0</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Chatter Alerts</span>
+        <strong id="kbChatterCount" class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono mt-1 block">0</strong>
+        <span id="kbChatterStatus" class="text-xs text-emerald-400">Clean switches</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 col-span-2 lg:col-span-1">
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Total Samples</span>
+        <strong id="kbSamples" class="text-2xl sm:text-3xl font-extrabold text-white font-mono mt-1 block">0</strong>
+        <span class="text-xs text-slate-400">OS auto-repeat ignored</span>
+      </div>
+    </section>
+
+    <!-- Interactive Capture Stage -->
+    <section id="kbStage" tabindex="0" class="rounded-2xl bg-gradient-to-b from-slate-900 to-[#0b1120] border-2 border-slate-800 focus:border-emerald-500/70 outline-none p-6 sm:p-8 mb-6 transition cursor-pointer">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div>
+          <span id="kbStatusBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Live ? Start Pressing Keys Anywhere
+          </span>
+          <p class="text-xs text-slate-400 mt-2">Tip: Rapidly drum <strong>A, S, D, F</strong> together for 5 seconds to reveal polling rate. Tap a single suspect key 20 times to catch double-click chatter.</p>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-300 bg-slate-950/70 px-3 py-2 rounded-xl border border-slate-800 shrink-0">
+          <span>Chatter Threshold:</span>
+          <input id="kbThreshold" type="range" min="15" max="65" value="35" class="accent-emerald-500 w-24" />
+          <strong id="kbThresholdVal" class="font-mono text-emerald-400 w-10 text-right">35ms</strong>
+        </label>
+      </div>
+
+      <!-- Active Keys Visualizer -->
+      <div class="mb-5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Active Pressed Keys (Simultaneous Rollover)</div>
+        <div id="kbActiveKeys" class="min-h-[54px] p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          Press multiple keys at once to test 6KRO / NKRO rollover...
+        </div>
+      </div>
+
+      <!-- Live Chatter & Interval Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Recent Key Event Intervals</span>
+            <span class="text-[11px] text-slate-500 font-mono">event.timeStamp</span>
+          </div>
+          <div id="kbLog" class="h-44 overflow-y-auto font-mono text-xs space-y-1 text-slate-300">
+            <div class="text-slate-500">Waiting for keyboard input...</div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Switch Chatter Fault Log</span>
+            <span class="text-[11px] text-slate-500">Same-key bounce &lt; threshold</span>
+          </div>
+          <div id="kbChatterLog" class="h-44 overflow-y-auto font-mono text-xs space-y-1 text-slate-300">
+            <div class="text-emerald-400/80">No double-click switch chatter detected yet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Technical SEO / GEO Guide -->
+    <article class="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-6 sm:p-8 space-y-6 text-slate-300 leading-relaxed">
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-2">How Keyboard Polling Rate Works (and Why Single-Key Tapping Fails)</h2>
+        <p class="text-sm sm:text-base">Your keyboard's <strong>polling rate</strong> (measured in Hertz, or Hz) defines how many times per second the USB controller asks the keyboard whether any key state has changed. Unlike a gaming mouse that streams continuous optical motion packets every millisecond, a keyboard only sends a fresh HID report when a key is pressed down or released. If you tap a single key with one finger, the gap between taps is 80ms to 150ms?measuring your finger speed rather than hardware latency. By rapidly rolling four fingers across <strong>A, S, D, and F</strong> simultaneously, consecutive key-down and key-up transitions land on neighboring USB report ticks, exposing the keyboard's underlying report interval.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-200 bg-slate-950/60">
+              <th class="py-3 px-4 font-semibold">Polling Rate (Hz)</th>
+              <th class="py-3 px-4 font-semibold">Report Interval</th>
+              <th class="py-3 px-4 font-semibold">Average Wait Delay</th>
+              <th class="py-3 px-4 font-semibold">Typical Hardware Class</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80">
+            <tr><td class="py-2.5 px-4 font-mono text-slate-200">125 Hz</td><td class="py-2.5 px-4 font-mono">8.00 ms</td><td class="py-2.5 px-4 font-mono">4.00 ms</td><td class="py-2.5 px-4">Standard office membrane keyboards &amp; power-saving wireless</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-slate-200">~133 Hz (BLE)</td><td class="py-2.5 px-4 font-mono">7.50 ms</td><td class="py-2.5 px-4 font-mono">3.75 ms</td><td class="py-2.5 px-4">Bluetooth Low Energy wireless keyboards (7.5ms?15ms connection interval)</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-slate-200">250 Hz</td><td class="py-2.5 px-4 font-mono">4.00 ms</td><td class="py-2.5 px-4 font-mono">2.00 ms</td><td class="py-2.5 px-4">Entry-level gaming &amp; older USB wireless dongles</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-sky-300">500 Hz</td><td class="py-2.5 px-4 font-mono">2.00 ms</td><td class="py-2.5 px-4 font-mono">1.00 ms</td><td class="py-2.5 px-4">Mid-tier mechanical &amp; low-latency 2.4GHz wireless keyboards</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-emerald-400 font-bold">1000 Hz (1K)</td><td class="py-2.5 px-4 font-mono">1.00 ms</td><td class="py-2.5 px-4 font-mono">0.50 ms</td><td class="py-2.5 px-4">Competitive esports standard (wired USB &amp; high-speed 2.4GHz)</td></tr>
+            <tr><td class="py-2.5 px-4 font-mono text-indigo-300">4000?8000 Hz (4K/8K)</td><td class="py-2.5 px-4 font-mono">0.25?0.125 ms</td><td class="py-2.5 px-4 font-mono">0.125?0.06 ms</td><td class="py-2.5 px-4">Hall-effect / Rapid Trigger flagship boards (exceeds browser timer floor)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div>
+          <h3 class="text-lg font-bold text-white mb-2">Diagnosing Mechanical Switch Chatter &amp; Debounce</h3>
+          <p class="text-sm">When a mechanical switch wears down or oxidizes, its internal metal contact leaf physically vibrates upon actuation. If the bounce lasts longer than your keyboard firmware's debounce timer (commonly 5ms?10ms), the OS registers two characters from a single press (for example typing <code class="text-amber-300">tthe</code> instead of <code class="text-emerald-300">the</code>). Human fingers almost never intentionally release and re-press the exact same key in under <strong>35ms</strong>, making the Fault Log above an objective test before hot-swapping a switch or filing a warranty RMA.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white mb-2">Understanding Browser Timer Limits &amp; NKRO</h3>
+          <p class="text-sm">To protect against side-channel timing attacks, browsers quantize <code class="text-sky-300">event.timeStamp</code>?Chrome and Edge on Windows typically resolve down to 0.1ms?1ms, while Firefox and Safari often round to 1ms. If your 4K or 8K keyboard reads as <strong>1000 Hz</strong> here, it has hit the browser event-loop ceiling rather than a hardware bottleneck. Likewise, holding 10+ keys simultaneously verifies true <strong>N-Key Rollover (NKRO)</strong> versus budget <strong>6-Key Rollover (6KRO)</strong> matrix limits.</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800">
+        <h3 class="text-lg font-bold text-white mb-3">Frequently Asked Questions</h3>
+        <div class="space-y-3 text-sm">
+          <div>
+            <strong class="text-white block">Why is my wireless gaming keyboard showing ~125 Hz?</strong>
+            <p class="text-slate-400">Check whether your keyboard is connected over Bluetooth instead of its 2.4GHz USB receiver or USB-C cable. Bluetooth caps report intervals near 7.5ms?15ms (~65?133 Hz) to preserve battery life.</p>
+          </div>
+          <div>
+            <strong class="text-white block">Should I also check my mouse and reaction speed?</strong>
+            <p class="text-slate-400">Yes?input latency stacks across every peripheral. Pair this test with our <a href="/cps-polling-test" class="text-emerald-400 underline">Mouse CPS &amp; Polling Rate Tester</a>, benchmark your <a href="/typing-test" class="text-emerald-400 underline">Typing Speed WPM</a>, or read our <a href="/guides/mouse-polling-rate-input-lag" class="text-emerald-400 underline">Polling Rate &amp; Input Lag Engineering Guide</a>.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-10 text-xs text-slate-400 mt-16 bg-[#070a12]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid sm:grid-cols-4 gap-8">
+      <div>
+        <div class="font-bold text-white text-sm mb-2">SkewLux.dev</div>
+        <p class="leading-relaxed text-slate-400">Zero-latency browser benchmarks for visual reaction time, 100-word WPM typing speed, cross-game sensitivity, and USB mouse polling rates.</p>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-200 mb-2">Interactive Benchmarks</div>
+        <ul class="space-y-1.5">
+          <li><a href="/" class="hover:text-white">Visual Reaction Time Test</a></li>
+          <li><a href="/typing-test" class="hover:text-white">Typing Speed &amp; Code WPM</a></li>
+          <li><a href="/100-words-typing-test" class="hover:text-white">100 Words Typing Test</a></li>
+          <li><a href="/viral-typing-challenge" class="hover:text-white">Viral 100-Word Challenge</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-200 mb-2">Hardware &amp; Aim Tools</div>
+        <ul class="space-y-1.5">
+          <li><a href="/sensitivity-converter" class="hover:text-white">Game Sensitivity &amp; eDPI Converter</a></li>
+          <li><a href="/cps-polling-test" class="hover:text-white">CPS &amp; Mouse Polling Rate (Hz)</a></li>
+          <li><a href="/guides/mouse-sensitivity-edpi-cm360" class="hover:text-white">eDPI &amp; cm/360° Engineering</a></li>
+          <li><a href="/guides/mouse-polling-rate-input-lag" class="hover:text-white">125Hz vs. 1000Hz Polling Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-200 mb-2">Editorial &amp; Policies</div>
+        <ul class="space-y-1.5">
+          <li><a href="/guides/human-reaction-time-science" class="hover:text-white">Reaction Time &amp; Hz Science</a></li>
+          <li><a href="/guides/typing-speed-wpm-accuracy" class="hover:text-white">100+ WPM Accuracy Guide</a></li>
+          <li><a href="/about" class="hover:text-white">About</a> &middot; <a href="/contact" class="hover:text-white">Contact</a></li>
+          <li><a href="/privacy" class="hover:text-white">Privacy Policy</a> &middot; <a href="/terms" class="hover:text-white">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  
+<div style="border-top:1px solid rgba(148,163,184,0.2);margin-top:16px;padding-top:12px;font-size:12px;text-align:center;opacity:0.85;">More Free Browser Tools: <a href="https://syntraforge.me/" style="text-decoration:underline;">SyntraForge (Image, QR, Frame &amp; Audio)</a> ? <a href="https://hashvex.tech/" style="text-decoration:underline;">HashVex (Video &amp; Metadata Lab)</a> ? <a href="https://pdf.hashvex.tech/" style="text-decoration:underline;">HashVex PDF (Target-KB Compressor)</a></div>
+</footer>
+
+  <script>
+    (function () {
+      var activeKeys = new Map();
+      var lastEventTs = null;
+      var lastKeyDownByCode = new Map();
+      var lastKeyUpByCode = new Map();
+      var deltas = [];
+      var maxNkro = 0;
+      var chatterCount = 0;
+      var totalSamples = 0;
+      var peakHz = 0;
+
+      var elTier = document.getElementById("kbTier");
+      var elInterval = document.getElementById("kbInterval");
+      var elPeak = document.getElementById("kbPeak");
+      var elAvgGap = document.getElementById("kbAvgGap");
+      var elMaxNkro = document.getElementById("kbMaxNkro");
+      var elLiveNkro = document.getElementById("kbLiveNkro");
+      var elChatterCount = document.getElementById("kbChatterCount");
+      var elChatterStatus = document.getElementById("kbChatterStatus");
+      var elSamples = document.getElementById("kbSamples");
+      var elActiveKeys = document.getElementById("kbActiveKeys");
+      var elLog = document.getElementById("kbLog");
+      var elChatterLog = document.getElementById("kbChatterLog");
+      var elThreshold = document.getElementById("kbThreshold");
+      var elThresholdVal = document.getElementById("kbThresholdVal");
+
+      function snapTier(hz) {
+        if (hz >= 1400) return "2000+ Hz";
+        if (hz >= 750) return "1000 Hz";
+        if (hz >= 375) return "500 Hz";
+        if (hz >= 190) return "250 Hz";
+        if (hz >= 90) return "125 Hz";
+        return Math.round(hz) + " Hz";
+      }
+
+      function renderActiveKeys() {
+        elLiveNkro.textContent = "Held now: " + activeKeys.size;
+        if (activeKeys.size > maxNkro) {
+          maxNkro = activeKeys.size;
+          elMaxNkro.textContent = maxNkro + (maxNkro === 1 ? " Key" : " Keys");
+        }
+        if (activeKeys.size === 0) {
+          elActiveKeys.innerHTML = "<span class='text-slate-500'>Press multiple keys at once to test 6KRO / NKRO rollover...</span>";
+          return;
+        }
+        var html = "";
+        activeKeys.forEach(function (label) {
+          html += "<span class='px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-mono font-bold shadow'>" + label + "</span>";
+        });
+        elActiveKeys.innerHTML = html;
+      }
+
+      function prependLog(container, html, maxRows) {
+        if (container.children.length === 1 && container.children[0].textContent.indexOf("Waiting") !== -1 || (container.children.length === 1 && container.children[0].textContent.indexOf("No double-click") !== -1)) {
+          container.innerHTML = "";
+        }
+        var row = document.createElement("div");
+        row.innerHTML = html;
+        container.insertBefore(row, container.firstChild);
+        while (container.children.length > maxRows) {
+          container.removeChild(container.lastChild);
+        }
+      }
+
+      function updatePollingStats() {
+        if (deltas.length < 4) return;
+        var sorted = deltas.slice(-120).sort(function (a, b) { return a - b; });
+        var p10 = sorted[Math.max(0, Math.floor(sorted.length * 0.10))];
+        var med = sorted[Math.floor(sorted.length * 0.50)];
+        var minGap = sorted[0];
+        var estHz = Math.min(2000, 1000 / Math.max(0.5, p10));
+        var instPeak = Math.min(2000, 1000 / Math.max(0.5, minGap));
+        if (instPeak > peakHz) peakHz = instPeak;
+
+        elTier.textContent = snapTier(estHz);
+        elInterval.textContent = "Min clean gap: " + p10.toFixed(2) + " ms";
+        elPeak.textContent = Math.round(peakHz) + " Hz";
+        elAvgGap.textContent = "Median delta: " + med.toFixed(2) + " ms";
+      }
+
+      function handleKeyEvent(e, type) {
+        if (e.repeat) return;
+        if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab"].indexOf(e.code) !== -1) {
+          e.preventDefault();
+        }
+        var ts = e.timeStamp || performance.now();
+        var keyLabel = e.key === " " ? "Space" : (e.key.length === 1 ? e.key.toUpperCase() : e.code);
+        totalSamples++;
+        elSamples.textContent = String(totalSamples);
+
+        if (lastEventTs !== null) {
+          var dt = ts - lastEventTs;
+          if (dt >= 0.45 && dt <= 35) {
+            deltas.push(dt);
+            updatePollingStats();
+            var hzNow = Math.min(2000, Math.round(1000 / dt));
+            prependLog(elLog, "<span class='text-slate-500'>[" + type + "]</span> <span class='text-white font-semibold'>" + keyLabel + "</span> <span class='text-emerald-400'>+" + dt.toFixed(2) + "ms</span> <span class='text-slate-400'>(" + hzNow + " Hz)</span>", 40);
+          } else if (dt > 35) {
+            prependLog(elLog, "<span class='text-slate-500'>[" + type + "]</span> <span class='text-white'>" + keyLabel + "</span> <span class='text-slate-500'>+" + dt.toFixed(1) + "ms (idle gap)</span>", 40);
+          }
+        }
+        lastEventTs = ts;
+
+        if (type === "DOWN") {
+          activeKeys.set(e.code, keyLabel);
+          var threshold = Number(elThreshold.value) || 35;
+          var prevDown = lastKeyDownByCode.get(e.code);
+          var prevUp = lastKeyUpByCode.get(e.code);
+          var gap = prevUp !== undefined ? (ts - prevUp) : (prevDown !== undefined ? (ts - prevDown) : null);
+
+          if (gap !== null && gap > 0 && gap < threshold) {
+            chatterCount++;
+            elChatterCount.textContent = String(chatterCount);
+            elChatterCount.className = "text-2xl sm:text-3xl font-extrabold text-rose-400 font-mono mt-1 block";
+            elChatterStatus.textContent = "Chatter detected on " + keyLabel;
+            elChatterStatus.className = "text-xs text-rose-400 font-semibold";
+            prependLog(elChatterLog, "<span class='text-rose-400 font-bold'>[CHATTER]</span> Key <span class='text-white font-bold'>" + keyLabel + "</span> bounced after <span class='text-amber-300'>" + gap.toFixed(2) + "ms</span> (&lt; " + threshold + "ms)", 30);
+          }
+          lastKeyDownByCode.set(e.code, ts);
+        } else {
+          activeKeys.delete(e.code);
+          lastKeyUpByCode.set(e.code, ts);
+        }
+        renderActiveKeys();
+      }
+
+      window.addEventListener("keydown", function (e) { handleKeyEvent(e, "DOWN"); });
+      window.addEventListener("keyup", function (e) { handleKeyEvent(e, "UP"); });
+      window.addEventListener("blur", function () { activeKeys.clear(); renderActiveKeys(); });
+
+      elThreshold.addEventListener("input", function () {
+        elThresholdVal.textContent = elThreshold.value + "ms";
+      });
+
+      document.getElementById("kbResetBtn").addEventListener("click", function () {
+        activeKeys.clear();
+        lastEventTs = null;
+        lastKeyDownByCode.clear();
+        lastKeyUpByCode.clear();
+        deltas = [];
+        maxNkro = 0;
+        chatterCount = 0;
+        totalSamples = 0;
+        peakHz = 0;
+        elTier.textContent = "-- Hz";
+        elInterval.textContent = "Min gap: -- ms";
+        elPeak.textContent = "0 Hz";
+        elAvgGap.textContent = "Median delta: -- ms";
+        elMaxNkro.textContent = "0 Keys";
+        elLiveNkro.textContent = "Held now: 0";
+        elChatterCount.textContent = "0";
+        elChatterCount.className = "text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono mt-1 block";
+        elChatterStatus.textContent = "Clean switches";
+        elChatterStatus.className = "text-xs text-emerald-400";
+        elSamples.textContent = "0";
+        elLog.innerHTML = "<div class='text-slate-500'>Waiting for keyboard input...</div>";
+        elChatterLog.innerHTML = "<div class='text-emerald-400/80'>No double-click switch chatter detected yet.</div>";
+        renderActiveKeys();
+      });
+
+      document.getElementById("kbCopyBtn").addEventListener("click", function () {
+        var summary = "SkewLux Keyboard Lab ? Tier: " + elTier.textContent + " | Peak: " + elPeak.textContent + " | NKRO: " + elMaxNkro.textContent + " | Chatter Alerts: " + chatterCount + " (https://skewlux.dev/keyboard-polling-rate-test)";
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(summary);
+          var btn = document.getElementById("kbCopyBtn");
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy Result"; }, 1500);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
