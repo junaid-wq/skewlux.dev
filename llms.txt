@@ -28,3 +28,10 @@
 
 - [Monitor Refresh Rate, Ghosting & Dead Pixel Tester](https://skewlux.dev/monitor-refresh-rate-test): Client-side VSync Hz detector, multi-rate motion ghosting track, and fullscreen dead-pixel check.
 - [Controller Stick Drift, Circularity & Polling Tester](https://skewlux.dev/controller-drift-test): Browser Gamepad API analog stick drift, outer-ring circularity error, and trigger diagnostics.
+
+## Additional Indexed Pages
+- https://skewlux.dev/about
+- https://skewlux.dev/contact
+- https://skewlux.dev/cookies
+- https://skewlux.dev/privacy
+- https://skewlux.dev/terms

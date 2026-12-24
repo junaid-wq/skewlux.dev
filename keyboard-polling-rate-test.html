@@ -5,17 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester (Hz &amp; ms) | SkewLux.dev</title>
   <meta name="description" content="Test your keyboard polling rate (125Hz?1000Hz+), N-Key Rollover (NKRO), and mechanical switch double-click chatter live in your browser. 100% offline with zero downloads." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://skewlux.dev/keyboard-polling-rate-test" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester | SkewLux.dev" />
-  <meta property="og:description" content="Measure keyboard Hz report intervals, simultaneous N-Key Rollover, and faulty switch double-clicking locally in your browser." />
-  <meta property="og:url" content="https://skewlux.dev/keyboard-polling-rate-test" />
+  
+  
+  
+  
+  
+  
   <meta name="google-adsense-account" content="ca-pub-4317028384309274" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4317028384309274" crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Keyboard Polling Rate, NKRO & Switch Chatter Tester","url":"https://skewlux.dev/keyboard-polling-rate-test","applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I accurately test my keyboard polling rate in a browser?","acceptedAnswer":{"@type":"Answer","text":"Place four fingers on adjacent keys such as A, S, D, and F and rapidly drum or press and release them together for 5 to 10 seconds. Because USB keyboards only transmit HID reports when a key state changes, multi-finger presses reveal the true minimum millisecond gap between consecutive hardware reports."}},{"@type":"Question","name":"Why does my 4000Hz or 8000Hz keyboard show around 1000Hz online?","acceptedAnswer":{"@type":"Answer","text":"Modern web browsers cap high-resolution keyboard event timestamps between 0.1ms and 1ms for security and scheduling stability. A consistent 500Hz to 1000Hz reading confirms your keyboard is operating at gaming-grade speed, while 2K, 4K, or 8K tiers should be cross-checked in your vendor driver software."}},{"@type":"Question","name":"What is mechanical keyboard switch chatter?","acceptedAnswer":{"@type":"Answer","text":"Switch chatter happens when worn metal leaf contacts inside a mechanical switch bounce and register two or more keystrokes from a single physical press, typically within 5ms to 35ms of each other."}},{"@type":"Question","name":"Does this keyboard tester send my keystrokes to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Every keydown and keyup event is timed locally in browser memory via the Web DOM High-Resolution Time API with zero network transmission or logging."}}]}</script>
+
+  <!-- SkewLux OG/Twitter/GEO Meta -->
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+  <meta name="googlebot" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+  <link rel="canonical" href="https://skewlux.dev/keyboard-polling-rate-test" />
+  <link rel="alternate" hreflang="en" href="https://skewlux.dev/keyboard-polling-rate-test" />
+  <link rel="alternate" hreflang="x-default" href="https://skewlux.dev/keyboard-polling-rate-test" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SkewLux.dev" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://skewlux.dev/keyboard-polling-rate-test" />
+  <meta property="og:title" content="Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester (Hz &amp; ms) | SkewLux.dev" />
+  <meta property="og:description" content="Test your keyboard polling rate (125Hz?1000Hz+), N-Key Rollover (NKRO), and mechanical switch double-click chatter live in your browser. 100% offline with zero downloads." />
+  <meta property="og:image" content="https://skewlux.dev/assets/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester (Hz &amp; ms) | SkewLux.dev" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester (Hz &amp; ms) | SkewLux.dev" />
+  <meta name="twitter:description" content="Test your keyboard polling rate (125Hz?1000Hz+), N-Key Rollover (NKRO), and mechanical switch double-click chatter live in your browser. 100% offline with zero downloads." />
+  <meta name="twitter:image" content="https://skewlux.dev/assets/og-card.png" />
+  <meta name="twitter:image:alt" content="Keyboard Polling Rate, NKRO &amp; Switch Chatter Tester (Hz &amp; ms) | SkewLux.dev" />
 </head>
 <body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500/30">
   <header class="border-b border-slate-800/80 bg-[#090d16]/95 backdrop-blur sticky top-0 z-40">
@@ -226,7 +249,7 @@
           <li><a href="/guides/human-reaction-time-science" class="hover:text-white">Reaction Time &amp; Hz Science</a></li>
           <li><a href="/guides/typing-speed-wpm-accuracy" class="hover:text-white">100+ WPM Accuracy Guide</a></li>
           <li><a href="/about" class="hover:text-white">About</a> &middot; <a href="/contact" class="hover:text-white">Contact</a></li>
-          <li><a href="/privacy" class="hover:text-white">Privacy Policy</a> &middot; <a href="/terms" class="hover:text-white">Terms</a></li>
+          <li><a href="/privacy" class="hover:text-white">Privacy Policy</a> | <a href="/cookies">Cookies</a> &middot; <a href="/terms" class="hover:text-white">Terms</a></li>
         </ul>
       </div>
     </div>
